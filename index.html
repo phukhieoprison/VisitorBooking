@@ -1,199 +1,164 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-
-  <!-- รองรับมือถือและพื้นที่ขอบจอ -->
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-
-  <meta name="theme-color" content="#800000">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-
-  <title>//เรือนจำอำเภอภูเขียว//</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #ffffff;
-      font-family: Arial, sans-serif;
-    }
-
-    /* หน้าจอหลัก */
-    #app-container {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    /* iframe เต็มจอ */
-    #app-frame {
-      position: absolute;
-      inset: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      border: none;
-      margin: 0;
-      padding: 0;
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    /* Loading Screen */
-    #loading-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-
-      background: #800000;
-      color: #ffffff;
-
-      padding:
-        env(safe-area-inset-top)
-        env(safe-area-inset-right)
-        env(safe-area-inset-bottom)
-        env(safe-area-inset-left);
-
-      opacity: 1;
-      visibility: visible;
-
-      transition:
-        opacity 0.5s ease,
-        visibility 0.5s ease;
-    }
-
-    #loading-screen.hide {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    /* วงกลม Loading */
-    .loader {
-      width: 48px;
-      height: 48px;
-
-      border: 5px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #ffffff;
-
-      border-radius: 50%;
-
-      animation: spin 0.8s linear infinite;
-
-      margin-bottom: 20px;
-    }
-
-    .app-title {
-      font-size: 22px;
-      font-weight: bold;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .loading-text {
-      font-size: 14px;
-      opacity: 0.85;
-      text-align: center;
-    }
-
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    /* ป้องกันการเลือกข้อความโดยไม่ตั้งใจ */
-    body {
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เรือนจำอำเภอภูเขียว</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{font-family:'Sarabun',sans-serif}
+  html{scroll-behavior:smooth}
+  .icon-box svg{width:2rem;height:2rem;color:#fff}
+  .card{transition:.3s}
+  .card:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(0,0,0,.15)}
+</style>
 </head>
+<body class="min-h-screen bg-gray-50 flex flex-col">
+<div class="bg-[#8B0000] text-white text-sm py-2">
+  <div class="max-w-7xl mx-auto px-4 flex justify-between">
+    <span>โทร 044-861-337</span>
+    <span class="hidden md:block">ขนาดตัวอักษร:
+      <button onclick="font(-10)" class="px-2 rounded bg-white/20">ก-</button>
+      <button onclick="font(10)" class="px-2 rounded bg-white/20">ก+</button>
+    </span>
+  </div>
+</div>
 
-<body>
-
-  <!-- Loading Screen -->
-  <div id="loading-screen">
-    <div class="loader"></div>
-
-    <div class="app-title">
-      //เรือนจำอำเภอภูเขียว//
+<header class="bg-gradient-to-br from-[#8B0000] via-[#C41E3A] to-[#8B0000] text-white py-6 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 flex items-center gap-4">
+    <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center shrink-0">
+      <img src="https://i.ibb.co/nN7zz9gk/1.png" alt="ตราสัญลักษณ์" class="w-20 h-20">
     </div>
-
-    <div class="loading-text">
-      กำลังโหลดระบบ กรุณารอสักครู่...
+    <div>
+      <h1 class="text-2xl md:text-3xl font-bold">เรือนจำอำเภอภูเขียว</h1>
+      <p class="text-white/80">กรมราชทัณฑ์ กระทรวงยุติธรรม</p>
+      <p class="text-[#FFD700] text-sm">Phukhiao District Prison</p>
     </div>
   </div>
+</header>
 
-  <!-- Google Apps Script Web App -->
-  <div id="app-container">
-
-    <iframe
-      id="app-frame"
-      src="https://script.google.com/macros/s/AKfycbw21iPXY-L-ndW6EL7RM32T8ggzAvb6vl0BVkBwT2r3rZgoTUWBkLJpr15kgd70H_p6/exec"
-      allow="fullscreen"
-      allowfullscreen
-      loading="eager"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-
+<nav class="bg-[#8B0000] text-white sticky top-0 z-50 shadow-md">
+  <div class="max-w-7xl mx-auto px-4 flex flex-wrap font-medium">
+    <a href="#" class="px-4 py-3">หน้าแรก</a>
+    <a href="#about" class="px-4 py-3">เกี่ยวกับเรา</a>
+    <a href="#services" class="px-4 py-3">บริการประชาชน</a>
+    <a href="#news" class="px-4 py-3">ข่าวสาร</a>
+    <a href="#contact" class="px-4 py-3">ติดต่อเรา</a>
   </div>
+</nav>
 
-  <script>
-    const appFrame = document.getElementById("app-frame");
-    const loadingScreen = document.getElementById("loading-screen");
+<section id="services" class="py-12 bg-white">
+  <p id="status" class="text-center text-gray-500 mb-4">กำลังโหลดข้อมูล...</p>
+  <div id="cards" class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+</section>
 
-    let loadingFinished = false;
+<section id="news" class="py-12 bg-gray-100">
+  <div class="max-w-7xl mx-auto px-4">
+    <h2 class="text-2xl font-bold text-[#8B0000] mb-8">ข่าวสารและกิจกรรม</h2>
+    <div id="newsList" class="grid md:grid-cols-3 gap-6"></div>
+  </div>
+</section>
 
-    function hideLoading() {
-      if (loadingFinished) return;
+<section id="about" class="py-12 bg-white">
+  <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h2 class="text-2xl font-bold text-[#8B0000] mb-4">เกี่ยวกับหน่วยงาน</h2>
+      <p class="text-gray-700 mb-4 leading-relaxed">เรือนจำอำเภอภูเขียว เป็นหน่วยงานในสังกัดกรมราชทัณฑ์ กระทรวงยุติธรรม มีภารกิจในการควบคุมดูแลผู้ต้องขัง พร้อมทั้งพัฒนาพฤตินิสัยและเตรียมความพร้อมในการกลับคืนสู่สังคม</p>
+      <ul class="text-gray-600 space-y-2">
+        <li>✓ ควบคุมดูแลผู้ต้องขังอย่างมีมาตรฐานสากล</li>
+        <li>✓ พัฒนาพฤตินิสัยและฝึกอาชีพ</li>
+        <li>✓ บริการประชาชนด้วยความโปร่งใส</li>
+      </ul>
+    </div>
+    <div class="bg-gradient-to-br from-[#8B0000] to-[#6B0000] rounded-2xl p-8 text-white text-center">
+      <h3 class="text-xl font-semibold mb-6">วิสัยทัศน์</h3>
+      <p class="text-lg">"องค์กรที่มีประสิทธิภาพในการควบคุม แก้ไขและพัฒนาพฤตินิสัยผู้ต้องขังตามมาตรฐานสากล เพื่อปกป้องและคุ้มครองสังคม"</p>
+      <div class="mt-8 grid grid-cols-3 gap-4">
+        <div><div id="s0" class="text-3xl font-bold text-[#FFD700]">-</div>เจ้าหน้าที่</div>
+        <div><div id="s1" class="text-3xl font-bold text-[#FFD700]">-</div>ผู้ต้องขัง</div>
+        <div><div id="s2" class="text-3xl font-bold text-[#FFD700]">-</div>ข้อมูล ณ วันที่</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      loadingFinished = true;
+<section id="contact" class="py-12 bg-gray-100">
+  <h2 class="text-2xl font-bold text-[#8B0000] mb-8 text-center">ติดต่อเรา</h2>
+  <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-3 gap-6 text-center text-gray-600">
+    <div class="bg-white rounded-xl p-6 shadow-md"><h3 class="font-semibold text-[#8B0000]">ที่อยู่</h3>ตำบลผักปัง อำเภอภูเขียว<br>จังหวัดชัยภูมิ 36110</div>
+    <div class="bg-white rounded-xl p-6 shadow-md"><h3 class="font-semibold text-[#8B0000]">เรือนจำอำเภอภูเขียว</h3><a href="tel:044861337">044-861-337</a><br>เวลาทำการ 08.30 - 16.30 น.</div>
+    <div class="bg-white rounded-xl p-6 shadow-md"><h3 class="font-semibold text-[#8B0000]">ฝ่ายทัณฑปฏิบัติ</h3><a href="tel:044862246">044-862-246</a><br>เวลาทำการ 08.30 - 16.30 น.</div>
+  </div>
+</section>
 
-      loadingScreen.classList.add("hide");
+<footer class="bg-[#8B0000] text-white/80 py-8 mt-auto text-center text-sm space-y-3">
+  <p class="text-[#FFD700] font-semibold">เรือนจำอำเภอภูเขียว กรมราชทัณฑ์ กระทรวงยุติธรรม</p>
+  <p class="flex flex-wrap justify-center gap-4">
+    <a href="https://main.correct.go.th/" target="_blank" rel="noopener">กรมราชทัณฑ์</a>
+    <a href="https://www.moj.go.th" target="_blank" rel="noopener">กระทรวงยุติธรรม</a>
+    <a href="https://www.facebook.com/phukioone.prisonone.5" target="_blank" rel="noopener">Facebook ข่าวสารงานเยี่ยมญาติ</a>
+  </p>
+  <p>©งานเยี่ยมญาติเรือนจำอำเภอภูเขียว</p>
+</footer>
 
-      setTimeout(() => {
-        loadingScreen.style.display = "none";
-      }, 500);
-    }
+<script>
+// ใส่ URL ของ Web App ที่ Deploy แล้ว (ลงท้ายด้วย /exec)
+const API_URL = 'PASTE_WEB_APP_URL_HERE';
 
-    // ซ่อน Loading เมื่อ iframe โหลดเสร็จ
-    appFrame.addEventListener("load", function () {
-      hideLoading();
-    });
+const DEFAULT_ICON = '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>';
+const FALLBACK = {4:'tel:044861337', 5:'tel:044862246'};
+const $ = id => document.getElementById(id);
+const esc = v => String(v || '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+let size = 100;
+function font(d){ size = Math.max(80, Math.min(120, size + d)); document.documentElement.style.fontSize = size + '%'; }
 
-    // ป้องกัน Loading ค้างนานเกินไป
-    // หาก iframe ไม่ส่งเหตุการณ์ load
-    setTimeout(function () {
-      hideLoading();
-    }, 30000);
-  </script>
+function linkAttr(url){
+  url = String(url || '').trim();
+  if (/^[\d\s\-+]{8,}$/.test(url)) url = 'tel:' + url.replace(/[^\d+]/g, '');
+  if (!url || url === '#' || /^javascript:/i.test(url)) return '';
+  return 'href="' + esc(url) + '"' + (/^(tel|mailto):/i.test(url) ? '' : ' target="_top"');
+}
 
+function render(d){
+  $('cards').innerHTML = d.titles.slice(0, 16).map((t, i) => {
+    if (!t.trim()) return '';
+    const link = d.links[i] && d.links[i] !== '#' ? d.links[i] : FALLBACK[i];
+    const attr = linkAttr(link);
+    return `<a ${attr} class="card bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl text-center ${attr ? '' : 'opacity-60'}">
+      <div class="icon-box w-16 h-16 bg-[#8B0000] rounded-full flex items-center justify-center mx-auto mb-4">${d.icons[i].trim() || DEFAULT_ICON}</div>
+      <h3 class="font-semibold text-[#8B0000] mb-2">${esc(t)}</h3>
+      <p class="text-sm text-gray-600">${esc(d.subs[i])}</p></a>`;
+  }).join('');
+
+  $('newsList').innerHTML = [0, 3, 6].map(i => `
+    <article class="bg-white rounded-xl overflow-hidden shadow-md border-l-4 border-[#C41E3A]">
+      <div class="h-40 bg-gray-200">${d.images[i] ? `<img src="${esc(d.images[i])}" alt="" class="w-full h-full object-cover" onerror="this.remove()">` : ''}</div>
+      <div class="p-5">
+        <span class="text-xs text-[#C41E3A] font-semibold">${esc(d.news[i])}</span>
+        <h3 class="font-semibold text-[#8B0000] my-2 line-clamp-2">${esc(d.news[i+1])}</h3>
+        <p class="text-sm text-gray-600 line-clamp-2">${esc(d.news[i+2])}</p>
+      </div>
+    </article>`).join('');
+
+  d.stats.forEach((v, i) => $('s' + i).textContent = v);
+  $('status').hidden = true;
+}
+
+async function load(){
+  // แสดงข้อมูลครั้งก่อนทันที แล้วค่อยดึงข้อมูลใหม่
+  let cached = false;
+  try { render(JSON.parse(localStorage.getItem('pk-data'))); cached = true; } catch (e) {}
+  try {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+    render(data);
+    try { localStorage.setItem('pk-data', JSON.stringify(data)); } catch (e) {}
+  } catch (e) {
+    if (!cached) $('status').textContent = 'โหลดข้อมูลไม่สำเร็จ กรุณารีเฟรชหน้าอีกครั้ง';
+  }
+}
+load();
+</script>
 </body>
 </html>
-
